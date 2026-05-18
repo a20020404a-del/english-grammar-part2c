@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>えいご練習帳 Part 2（後半②）— 中学２年レベル</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff9f0;
+      --surface: #ffffff;
+      --surface2: #fff3e0;
+      --border: #ffd580;
+      --accent: #ff7043;
+      --accent2: #ff4081;
+      --accent3: #7c4dff;
+      --gold: #ffb300;
+      --text: #3e2723;
+      --muted: #8d6e63;
+      --green: #00c853;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,112,67,.06) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(124,77,255,.06) 0%, transparent 50%);
+      color: var(--text);
+      font-family: 'Nunito', 'Hiragino Maru Gothic ProN', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #ff7043 0%, #ff4081 50%, #7c4dff 100%);
+      padding: 40px 24px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before { content: '⭐'; position: absolute; top: 10px; left: 20px; font-size: 2rem; opacity: .4; animation: spin 6s linear infinite; }
+    header::after  { content: '🌟'; position: absolute; top: 14px; right: 24px; font-size: 1.8rem; opacity: .4; animation: spin 8s linear infinite reverse; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .header-deco { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+    .header-deco span { font-size: 1.6rem; }
+    header h1 { font-size: clamp(1.5rem, 5vw, 2.4rem); font-weight: 900; color: #fff; letter-spacing: .04em; text-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    header h1 span { background: #fff; color: #ff4081; padding: 0 10px; border-radius: 8px; display: inline-block; }
+    header p { color: rgba(255,255,255,.9); margin-top: 10px; font-size: 1rem; font-weight: 700; }
+    .header-stars { margin-top: 12px; font-size: 1.2rem; letter-spacing: 4px; }
+
+    /* Nav */
+    nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 16px 12px; background: #fff; border-bottom: 3px solid #ffd580;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 12px rgba(255,112,67,.1);
+    }
+    nav a {
+      text-decoration: none; color: var(--muted); font-size: .78rem; font-weight: 800;
+      padding: 7px 12px; border-radius: 20px; border: 2px solid #ffe0b2;
+      background: #fff8f0; transition: all .2s; white-space: nowrap;
+    }
+    nav a:hover, nav a.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      transform: translateY(-2px); box-shadow: 0 4px 0 rgba(255,112,67,.3);
+    }
+
+    /* Progress */
+    .progress-bar-wrap { max-width: 860px; margin: 24px auto 0; padding: 0 20px; }
+    .progress-info { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .progress-info .prog-count { font-size: 1.1rem; color: var(--accent); font-weight: 900; }
+    .progress-bar { height: 14px; background: #ffe0b2; border-radius: 7px; overflow: hidden; border: 2px solid #ffd580; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #ff7043, #ff4081, #7c4dff);
+      border-radius: 7px; transition: width .5s ease; width: 0%; position: relative;
+    }
+    .progress-fill::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.3) 50%, transparent 100%); border-radius: 7px; }
+
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+    .grammar-section { margin-bottom: 56px; }
+
+    /* Section colors */
+    .grammar-section:nth-child(1)  { --sc: #ff7043; --sc-bg: #fff3e0; --sc-light: #fff8f0; }
+    .grammar-section:nth-child(2)  { --sc: #e91e8c; --sc-bg: #fce4ec; --sc-light: #fdf0f6; }
+    .grammar-section:nth-child(3)  { --sc: #7c4dff; --sc-bg: #ede7f6; --sc-light: #f5f0fd; }
+    .grammar-section:nth-child(4)  { --sc: #0091ea; --sc-bg: #e3f2fd; --sc-light: #f0f7ff; }
+    .grammar-section:nth-child(5)  { --sc: #00bfa5; --sc-bg: #e0f2f1; --sc-light: #f0fbf9; }
+    .grammar-section:nth-child(6)  { --sc: #ff6d00; --sc-bg: #fff3e0; --sc-light: #fff8f0; }
+    .grammar-section:nth-child(7)  { --sc: #aa00ff; --sc-bg: #f3e5f5; --sc-light: #faf0ff; }
+    .grammar-section:nth-child(8)  { --sc: #c62828; --sc-bg: #ffebee; --sc-light: #fff5f5; }
+    .grammar-section:nth-child(9)  { --sc: #2e7d32; --sc-bg: #e8f5e9; --sc-light: #f0faf0; }
+
+    .section-header {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+      background: var(--sc-bg); border-radius: 20px; padding: 14px 18px;
+      border: 3px solid var(--sc); box-shadow: 0 4px 0 var(--sc);
+    }
+    .section-num {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--sc);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.1rem; color: #fff; flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(0,0,0,.2);
+    }
+    .section-title { font-size: 1.15rem; font-weight: 900; color: var(--sc); }
+    .section-title small { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .section-badge { margin-left: auto; font-size: .8rem; background: #fff; border: 2px solid var(--sc); border-radius: 20px; padding: 4px 12px; color: var(--muted); white-space: nowrap; font-weight: 700; }
+    .section-badge .score { color: var(--sc); font-weight: 900; font-size: 1rem; }
+
+    /* Question Card */
+    .question-card {
+      background: var(--surface); border: 2.5px solid #ffe0b2;
+      border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+      transition: all .2s; box-shadow: 0 3px 0 #ffd580;
+    }
+    .question-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #ffd580; }
+    .question-card.revealed { border-color: var(--sc); box-shadow: 0 4px 0 var(--sc); }
+    .question-top {
+      display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px;
+      cursor: pointer; user-select: none; background: var(--sc-light, #fff8f0);
+    }
+    .question-card.revealed .question-top { background: var(--sc-bg, #fff3e0); }
+    .q-num { font-size: .75rem; font-weight: 900; color: #fff; background: var(--sc, var(--accent)); border-radius: 20px; padding: 3px 10px; flex-shrink: 0; margin-top: 2px; }
+    .q-jp { flex: 1; font-size: 1rem; line-height: 1.7; font-weight: 700; color: var(--text); }
+    .q-icon { flex-shrink: 0; font-size: 1.3rem; transition: transform .3s; }
+    .question-card.revealed .q-icon { transform: rotate(180deg); }
+
+    /* Answer Panel */
+    .answer-panel { display: none; border-top: 2px dashed var(--sc, #ffd580); padding: 18px 18px 16px; background: #fff; }
+    .question-card.revealed .answer-panel { display: block; }
+    .ans-label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 900; letter-spacing: .06em; color: #fff; background: var(--green); border-radius: 20px; padding: 3px 12px; margin-bottom: 10px; }
+    .ans-text { font-size: 1.15rem; font-weight: 900; color: var(--sc, var(--accent)); margin-bottom: 14px; padding: 10px 16px; background: var(--sc-bg, #fff3e0); border-radius: 12px; border-left: 5px solid var(--sc, var(--accent)); }
+    .exp-label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 900; letter-spacing: .06em; color: #fff; background: var(--gold); border-radius: 20px; padding: 3px 12px; margin-bottom: 10px; }
+    .exp-text { font-size: .9rem; color: #5d4037; line-height: 1.8; background: #fffde7; border-radius: 12px; padding: 10px 14px; border: 2px solid #ffe082; }
+    .exp-text strong { color: var(--accent); font-weight: 900; }
+    .exp-text code { background: #fff3e0; color: var(--accent3); padding: 1px 8px; border-radius: 6px; font-family: monospace; font-size: .9em; font-weight: 800; border: 1px solid #ffe0b2; }
+
+    /* Section complete */
+    .section-complete {
+      text-align: center; padding: 16px;
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border: 3px solid var(--green); border-radius: var(--radius);
+      color: #1b5e20; font-weight: 900; font-size: 1rem; margin-top: 12px;
+      display: none; box-shadow: 0 4px 0 rgba(0,200,83,.3); animation: pop .4s ease;
+    }
+    @keyframes pop { 0% { transform: scale(.8); opacity: 0; } 70% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+
+    footer { text-align: center; padding: 28px; color: var(--muted); font-size: .85rem; font-weight: 700; border-top: 3px dashed #ffd580; background: #fff8f0; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fff3e0; }
+    ::-webkit-scrollbar-thumb { background: #ffb74d; border-radius: 4px; }
+    .speak-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 10px; padding: 7px 16px;
+      background: #fff; border: 2.5px solid var(--sc, var(--accent));
+      border-radius: 20px; color: var(--sc, var(--accent));
+      font-family: inherit; font-weight: 800; font-size: .88rem;
+      cursor: pointer; transition: all .2s; box-shadow: 0 3px 0 var(--sc, var(--accent));
+    }
+    .speak-btn:hover { background: var(--sc, var(--accent)); color: #fff; transform: translateY(-2px); box-shadow: 0 5px 0 var(--sc, var(--accent)); }
+    .speak-btn:active { transform: translateY(0); box-shadow: 0 1px 0 var(--sc, var(--accent)); }
+    .speak-btn.speaking { background: var(--sc, var(--accent)); color: #fff; animation: pulse .6s ease infinite alternate; }
+    @keyframes pulse { from { opacity: .8; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-deco"><span>📚</span><span>✏️</span><span>🌈</span><span>⭐</span><span>🎯</span></div>
+  <h1>えいご練習帳 <span>Part 2 後半②</span></h1>
+  <p>中学２年レベル ✦ 全90問（No.19〜27） ✦ 日本語 → 英語</p>
+  <div class="header-stars">⭐⭐⭐⭐⭐</div>
+</header>
+
+<nav id="mainNav">
+  <a href="#s19">⑲動名詞</a>
+  <a href="#s20">⑳原級比較</a>
+  <a href="#s21">㉑比較級er</a>
+  <a href="#s22">㉒最上級est</a>
+  <a href="#s23">㉓比較級more</a>
+  <a href="#s24">㉔最上級most</a>
+  <a href="#s25">㉕比較級副詞</a>
+  <a href="#s26">㉖最上級副詞</a>
+  <a href="#s27">㉗比較の疑問文</a>
+</nav>
+
+<div class="progress-bar-wrap">
+  <div class="progress-info">
+    <span>🏆 がんばり記録</span>
+    <span class="prog-count" id="progressText">0 / 90 問</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     19. 動名詞
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s19">
+  <div class="section-header">
+    <div class="section-num">19</div>
+    <div class="section-title">動名詞<small>動詞 + ing ＝「〜すること」（名詞として使う）</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s19">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">水泳は楽しいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Swimming is fun.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">動名詞が主語になる形。<code>swim → swimming</code>（語尾の m を重ねて ing）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">私は音楽を聴くことを楽しんでいます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I enjoy listening to music.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>enjoy</strong> の後ろには動名詞（ing 形）が来る。<code>enjoy to listen</code> は間違い。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">英語を話すことは難しいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Speaking English is difficult.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">動名詞が主語。<code>Speaking English</code> 全体が主語になる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼は読書が得意です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is good at reading books.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>be good at + 動名詞</code>「〜が得意だ」。前置詞 <code>at</code> の後ろなので動詞は ing 形になる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">彼女は料理をするのをやめました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She stopped cooking.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>stop</strong> の後ろは動名詞。<code>stop to cook</code> は「料理するために立ち止まった」という別の意味になる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">早起きすることは体に良いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Getting up early is good for your health.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">動名詞句 <code>Getting up early</code> が主語。<code>be good for</code>「〜に良い」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼女はピアノを弾くことをやめました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She quit playing the piano.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>quit</strong> も stop と同じく後ろに動名詞。<code>quit playing</code> で「弾くのをやめた」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼は山に登ることを楽しみにしています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is looking forward to climbing mountains.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>look forward to + 動名詞</code>「〜を楽しみにする」。<code>to</code> は前置詞なので後ろは ing 形。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">私は昨日宿題をするのを忘れました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I forgot doing my homework yesterday.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>forget + 動名詞</code>「（すでにしたことを）忘れた」。<code>forget to do</code> は「（これからすることを）し忘れた」と意味が違う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼女は写真を撮ることが趣味です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Her hobby is taking pictures.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">動名詞が補語（SVC）。<code>take pictures</code>「写真を撮る」→ <code>taking pictures</code>。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s19">🌟 セクション19 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     20. 原級比較
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s20">
+  <div class="section-header">
+    <div class="section-num">20</div>
+    <div class="section-title">原級比較<small>as + 形容詞/副詞 + as 〜「〜と同じくらい…だ」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s20">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は彼と同じくらい背が高いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I am as tall as he is.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>as + 形容詞 + as</code> で「〜と同じくらい…だ」。<code>as tall as him</code> でも口語的には OK。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">このリンゴはあのリンゴと同じくらい甘いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This apple is as sweet as that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">同じ名詞の繰り返しを避けるため <code>that one</code> を使う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼女は彼女のお姉さんと同じくらい上手に歌います。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She sings as well as her sister.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">副詞の原級比較も同じ形。「上手に」は副詞 <code>well</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼はあなたと同じくらい速く走れます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He can run as fast as you.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">助動詞 <code>can</code> があっても構造は同じ。<code>as fast as you</code> の部分が比較。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">この本はあの本と同じくらい面白いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This book is as interesting as that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>interesting</code> のような長い形容詞も <code>as 〜 as</code> の形で使える（more は不要）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">私はあなたと同じくらい一生懸命勉強します。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I study as hard as you.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「一生懸命」の副詞は <code>hard</code>。<code>hardly</code> は「ほとんど〜ない」という別の意味なので注意！</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼女は彼女のお母さんと同じくらい優しいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is as kind as her mother.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>as kind as her mother</code>「お母さんと同じくらい優しい」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">今日は昨日と同じくらい寒いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Today is as cold as yesterday.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">日付や時間表現も <code>as 〜 as</code> と比べられる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">このバッグはあのバッグと同じくらい重いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This bag is as heavy as that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>heavy</code> の発音は「ヘビー」。<code>as heavy as</code> の語順を守る。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼は私と同じくらい背が高くありません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is not as tall as I am.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">否定の原級比較は <code>not as 〜 as</code>「〜ほど…ではない」。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s20">🌟 セクション20 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     21. 比較級—er形
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s21">
+  <div class="section-header">
+    <div class="section-num">21</div>
+    <div class="section-title">比較級—er形<small>形容詞 + er + than 〜「〜より…だ」（短い形容詞）</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s21">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は彼より背が高いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I am taller than he is.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>tall → taller</code>（er をつける）。<code>than</code> のあとに比べる対象を置く。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は私より若いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is younger than I am.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>young → younger</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">東京は大阪より大きいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Tokyo is bigger than Osaka.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>big → bigger</code>（子音字を重ねて er）。短母音＋子音字で終わる形容詞は語尾を重ねる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">今日は昨日より暑いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Today is hotter than yesterday.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>hot → hotter</code>（t を重ねて er）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">この問題はあの問題より難しいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This problem is harder than that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>hard → harder</code>（er をつける）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼女は私より年上です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is older than I am.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>old → older</code>（e で終わるので r だけ追加）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">この川はあの川より長いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This river is longer than that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>long → longer</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">今年の冬は去年より寒いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This winter is colder than last year.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>cold → colder</code>。「今年の冬」は <code>this winter</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">私の部屋は彼の部屋より小さいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">My room is smaller than his.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>small → smaller</code>。「彼の部屋」は <code>his room</code> でも <code>his</code> だけでも OK。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼は私より速く走ります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He runs faster than I do.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">副詞の比較級も同じ形。<code>fast → faster</code>。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s21">🌟 セクション21 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     22. 最上級—est形
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s22">
+  <div class="section-header">
+    <div class="section-num">22</div>
+    <div class="section-title">最上級—est形<small>the + 形容詞 + est「〜の中で一番…だ」（短い形容詞）</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s22">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">彼は私たちの中で一番背が高いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is the tallest of us all.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">最上級は必ず <code>the</code> をつける。「〜の中で」は <code>of us all</code>（複数・グループ）または <code>in + 場所</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">富士山は日本で一番高い山です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Mt. Fuji is the highest mountain in Japan.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>high → highest</code>。場所の中では <code>in Japan</code>（in + 場所）を使う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">これが店の中で一番安い品物です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This is the cheapest item in the store.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>cheap → cheapest</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼女はクラスで一番頭が良いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is the smartest in the class.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>smart → smartest</code>。「クラスで」は <code>in the class</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">このビルは町で一番古いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This building is the oldest in the town.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>old → oldest</code>（e で終わるので st のみ追加）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">今日は今年で一番寒い日です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Today is the coldest day of the year.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>cold → coldest</code>。「今年で」は <code>of the year</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼女は三人姉妹の中で一番若いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is the youngest of the three sisters.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>young → youngest</code>。「〜人の中で」は <code>of the three</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">夏は一年の中で一番暑い季節です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Summer is the hottest season of the year.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>hot → hottest</code>（t を重ねて est）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼はチームの中で一番若い選手です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is the youngest player on the team.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">チームや組織は <code>on the team</code>（in ではなく on）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">これは私が今まで食べた中で一番辛い料理です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This is the spiciest dish I have ever eaten.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>spicy → spiciest</code>（y を i に変えて est）。<code>I have ever eaten</code>「今まで食べた中で」は現在完了形。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s22">🌟 セクション22 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     23. 比較級—more
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s23">
+  <div class="section-header">
+    <div class="section-num">23</div>
+    <div class="section-title">比較級—more<small>more + 形容詞 + than 〜「〜より…だ」（長い形容詞）</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s23">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">この映画はあの映画より面白いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This movie is more interesting than that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">3音節以上の長い形容詞は <code>more + 形容詞</code> の形。<code>interestinger</code> とは言わない。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">健康はお金より大切です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Health is more important than money.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>important（3音節）→ more important</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼女は彼女の姉より美しいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is more beautiful than her sister.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>beautiful（3音節）→ more beautiful</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">この本はあの本より人気があります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This book is more popular than that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>popular（3音節）→ more popular</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">このドレスはあのドレスより高価です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This dress is more expensive than that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>expensive（3音節）→ more expensive</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">この問題はあの問題より複雑です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This problem is more complex than that one.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>complex（2音節）→ more complex</code>。2音節でも more を使うものがある。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼の発音は私より自然です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">His pronunciation is more natural than mine.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>natural（3音節）→ more natural</code>。「私のもの」は <code>mine</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">英語は数学より難しいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">English is more difficult than math.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>difficult（3音節）→ more difficult</code>。「数学」は <code>math</code>（米）または <code>maths</code>（英）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼は私より注意深いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is more careful than I am.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>careful（2音節）→ more careful</code>。ful や ous で終わる形容詞は more を使う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s23">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼女は彼よりも有名な歌手です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is a more famous singer than he is.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>famous（2音節）→ more famous</code>。名詞を修飾するときは <code>a more famous singer</code> の語順。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s23">🌟 セクション23 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     24. 最上級—most
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s24">
+  <div class="section-header">
+    <div class="section-num">24</div>
+    <div class="section-title">最上級—most<small>the most + 形容詞「〜の中で一番…だ」（長い形容詞）</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s24">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">彼女はクラスで一番人気があります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is the most popular in the class.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">長い形容詞の最上級は <code>the most + 形容詞</code>。<code>the popularest</code> とは言わない。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">健康は人生で一番大切なものです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Health is the most important thing in life.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>the most important</code>。「人生で」は <code>in life</code>（無冠詞）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">これは私が今まで読んだ中で一番面白い本です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This is the most interesting book I have ever read.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>I have ever read</code>「今まで読んだ」は現在完了形 + ever。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">このレストランは街で一番高価です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This restaurant is the most expensive in the city.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>the most expensive</code>。「街で」は <code>in the city</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">彼はグループの中で一番役に立ちます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is the most useful in the group.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>useful（2音節, ful で終わる）→ the most useful</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">富士山は日本で一番美しい山です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Mt. Fuji is the most beautiful mountain in Japan.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>the most beautiful</code>。場所の中では <code>in Japan</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">これは世界で一番危険な動物です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This is the most dangerous animal in the world.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>dangerous（3音節）→ the most dangerous</code>。「世界で」は <code>in the world</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼女はクラスで一番勤勉な生徒です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is the most diligent student in the class.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>diligent（3音節）→ the most diligent</code>。「勤勉な」は <code>diligent</code> または <code>hardworking</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">この質問は全ての中で一番難しいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This question is the most difficult of all.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「全ての中で」は <code>of all</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s24">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼はクラスで一番注意深い生徒です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is the most careful student in the class.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>careful → the most careful</code>（ful で終わる形容詞は most を使う）。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s24">🌟 セクション24 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     25. 比較級—副詞
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s25">
+  <div class="section-header">
+    <div class="section-num">25</div>
+    <div class="section-title">比較級—副詞<small>副詞の比較級「〜より…に/く」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s25">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">彼は私より速く走ります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He runs faster than I do.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">副詞の比較級。<code>fast → faster</code>（短い副詞は er）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は私より上手に料理します。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She cooks better than I do.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>well → better</code>（不規則変化）。<code>good/well → better → best</code> は必ず覚える。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼はあなたより一生懸命勉強します。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He studies harder than you.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>hard → harder</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼女は彼より早く学校に着きます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She arrives at school earlier than he does.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>early → earlier</code>（y を i に変えて er）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">彼女は彼より流暢に英語を話せます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She can speak English more fluently than he can.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">長い副詞（ly で終わる）は <code>more + 副詞</code>。<code>fluently → more fluently</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼は私より丁寧に手紙を書きます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He writes letters more carefully than I do.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>carefully → more carefully</code>（ly 副詞は more を使う）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">私の兄は私より上手に英語を話せます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">My brother can speak English better than I can.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>well → better</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼女は以前より熱心に練習しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is practicing more enthusiastically than before.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>enthusiastically → more enthusiastically</code>（長い副詞）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼はあなたより遅く起きます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He gets up later than you.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>late → later</code>（e で終わるので r のみ追加）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s25">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼は私よりもっとゆっくり話します。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He speaks more slowly than I do.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>slowly → more slowly</code>（ly 副詞は more を使う）。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s25">🌟 セクション25 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     26. 最上級—副詞
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s26">
+  <div class="section-header">
+    <div class="section-num">26</div>
+    <div class="section-title">最上級—副詞<small>副詞の最上級「〜の中で一番…に/く」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s26">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">彼はクラスで一番速く走れます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He can run the fastest in the class.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">副詞の最上級にも <code>the</code> をつける。<code>fast → the fastest</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は私たちの中で一番上手に歌います。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She sings the best of us all.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>well → the best</code>（不規則変化）。<code>of us all</code>「私たちの中で」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼はチームで一番一生懸命練習しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He practices the hardest on the team.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>hard → the hardest</code>。チームは <code>on the team</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼女はクラスで一番早く学校に来ます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She comes to school the earliest in the class.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>early → the earliest</code>（y を i に変えて est）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">私の父は家族の中で一番遅く帰ります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">My father comes home the latest in the family.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>late → the latest</code>（e で終わるので st のみ追加）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼女はグループの中で一番流暢に話せます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She can speak the most fluently in the group.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">長い副詞の最上級は <code>the most + 副詞</code>。<code>fluently → the most fluently</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼はクラスの中で一番上手に絵を描きます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He draws the best in the class.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>well → the best</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">私の姉は家族の中で一番早く起きます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">My sister gets up the earliest in the family.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>early → the earliest</code>。「起きる」は <code>get up</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">三人の中で彼が一番ゆっくり話します。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He speaks the most slowly of the three.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>slowly → the most slowly</code>（ly 副詞は most を使う）。「三人の中で」は <code>of the three</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s26">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼女は四人の中で一番丁寧に話します。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She speaks the most politely of the four.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>politely → the most politely</code>。「丁寧に」は <code>politely</code>。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s26">🌟 セクション26 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     27. 比較級・最上級を使った疑問詞の文
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s27">
+  <div class="section-header">
+    <div class="section-num">27</div>
+    <div class="section-title">比較・最上級の疑問文<small>Which is + 比較級? / Who is the + 最上級?</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s27">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">あなたとあなたの兄、どちらが背が高いですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Which is taller, you or your brother?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">2つを比べる疑問文は <code>Which is + 比較級, A or B?</code> の形。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">この二つの本、どちらが面白いですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Which is more interesting, this book or that one?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">長い形容詞の比較級疑問文も同じ構造。<code>Which is more interesting, A or B?</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">あなたのクラスで誰が一番頭が良いですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Who is the smartest in your class?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">人について最上級を尋ねるときは <code>Who is the + 最上級 + in 〜?</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">日本で一番高い山は何ですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">What is the highest mountain in Japan?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">物・場所について最上級を尋ねるときは <code>What is the + 最上級 + 名詞 + in 〜?</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">あなたの家族の中で誰が一番背が高いですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Who is the tallest in your family?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「〜の中で」は <code>in your family</code>（グループ・場所）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">この二つのうちどちらが安いですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Which is cheaper, this one or that one?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>cheap → cheaper</code>。2択の比較疑問文は <code>Which is + 比較級, A or B?</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">世界で一番大きな国はどこですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">What is the largest country in the world?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>large → largest</code>（e で終わるので st のみ）。「世界で」は <code>in the world</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">あなたとあなたの姉、どちらが上手に歌いますか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Which sings better, you or your sister?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">副詞の比較疑問文も同じ形。<code>well → better</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">あなたのクラスで誰が一番速く走れますか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Who can run the fastest in your class?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">副詞の最上級疑問文。<code>Who can + 動詞 + the + 最上級副詞?</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s27">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">日本で一番人気のある食べ物は何ですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">What is the most popular food in Japan?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>popular → the most popular</code>（long adjective）。疑問文でも <code>the most</code> の形はそのまま。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s27">🌟 全セクションコンプリート！！ 最高！！🎊🎉🏆</div>
+</section>
+
+</main>
+
+<footer>📚 えいご練習帳 Part 2 後半②（No.19〜27） ✦ 全90問 🎉</footer>
+
+<script>
+  const sectionCounts = {};
+  const TOTAL = 90;
+
+  function toggle(btn) {
+    const card = btn.closest('.question-card');
+    const section = card.dataset.section;
+    const wasRevealed = card.classList.contains('revealed');
+    card.classList.toggle('revealed');
+    if (!wasRevealed) {
+      sectionCounts[section] = (sectionCounts[section] || 0) + 1;
+      updateScore(section);
+      updateProgress();
+      checkSectionComplete(section);
+    }
+  }
+
+  function updateScore(section) {
+    const el = document.getElementById('score-' + section);
+    if (el) el.textContent = sectionCounts[section] || 0;
+  }
+
+  function updateProgress() {
+    const total = Object.values(sectionCounts).reduce((a, b) => a + b, 0);
+    const pct = Math.min((total / TOTAL) * 100, 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = total + ' / ' + TOTAL + ' 問';
+  }
+
+  function checkSectionComplete(section) {
+    if ((sectionCounts[section] || 0) >= 10) {
+      const el = document.getElementById('complete-' + section);
+      if (el) el.style.display = 'block';
+    }
+  }
+
+  const sections = document.querySelectorAll('.grammar-section');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('nav a[href="#' + entry.target.id + '"]');
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+
+  function speak(text, btn) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.85;
+    utter.pitch = 1.0;
+    btn.classList.add('speaking');
+    utter.onend = () => btn.classList.remove('speaking');
+    utter.onerror = () => btn.classList.remove('speaking');
+    window.speechSynthesis.speak(utter);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.ans-text').forEach(el => {
+      const text = el.textContent.trim();
+      const btn = document.createElement('button');
+      btn.className = 'speak-btn';
+      btn.innerHTML = '🔊 発音を聞く';
+      btn.onclick = (e) => { e.stopPropagation(); speak(text, btn); };
+      el.appendChild(btn);
+    });
+  });
+</script>
+</body>
+</html>
